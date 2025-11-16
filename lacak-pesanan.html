@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - Cafe Acumalaka</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tracking.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="coffee-cup-loader">
+            <div class="cup">
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="steam"></div>
+            </div>
+            <p class="loading-text" id="loadingQuote">Brewing Excellence...</p>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/logo.svg" alt="Cafe Acumalaka" class="logo-img">
+                <span class="brand-text">Cafe Acumalaka</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pesan.html">Order Now</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="lacak-pesanan.html">Track Order</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kasir.html">Kasir</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="tracking-container">
+        <div class="container py-5 mt-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="tracking-header text-center mb-5">
+                        <h1 class="display-4">Track Your Order</h1>
+                        <p class="lead">Enter your order ID to see real-time status</p>
+                    </div>
+
+                    <!-- Order ID Input -->
+                    <div class="card tracking-search-card mb-4">
+                        <div class="card-body">
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" id="orderIdInput" placeholder="Enter Order ID (e.g., ACM-20241026-001)">
+                                <button class="btn btn-primary" id="trackOrderBtn">
+                                    <i class="fas fa-search me-2"></i>Track Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Tracking Result -->
+                    <div id="trackingResult" style="display: none;">
+                        <!-- Order Info Card -->
+                        <div class="card order-info-card mb-4">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-6">
+                                        <h4 class="mb-3">Order <span id="displayOrderId" class="text-primary"></span></h4>
+                                        <div class="order-meta">
+                                            <p><i class="fas fa-user me-2"></i><strong>Customer:</strong> <span id="customerName"></span></p>
+                                            <p><i class="fas fa-chair me-2"></i><strong>Table:</strong> <span id="tableNumber"></span></p>
+                                            <p><i class="fas fa-clock me-2"></i><strong>Order Time:</strong> <span id="orderTime"></span></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 text-md-end">
+                                        <div class="order-status-badge" id="orderStatusBadge">
+                                            <i class="fas fa-spinner fa-spin"></i> Processing
+                                        </div>
+                                        <div class="estimated-time mt-3">
+                                            <p class="mb-1 text-muted">Estimated Ready Time</p>
+                                            <h3 class="countdown" id="estimatedTime">--:--</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Production Timeline -->
+                        <div class="card timeline-card mb-4">
+                            <div class="card-header">
+                                <h5><i class="fas fa-tasks me-2"></i>Production Timeline</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="production-timeline">
+                                    <div class="timeline-item completed" data-stage="received">
+                                        <div class="timeline-icon">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <h6>Order Received</h6>
+                                            <p class="text-muted">Your order has been confirmed</p>
+                                            <small class="time-stamp">Just now</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="timeline-item active" data-stage="grinding">
+                                        <div class="timeline-icon">
+                                            <i class="fas fa-cog fa-spin"></i>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <h6>Bean Grinding</h6>
+                                            <p class="text-muted">Preparing fresh coffee beans</p>
+                                            <small class="time-stamp">In progress...</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="timeline-item" data-stage="brewing">
+                                        <div class="timeline-icon">
+                                            <i class="fas fa-coffee"></i>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <h6>Brewing</h6>
+                                            <p class="text-muted">Crafting your perfect cup</p>
+                                            <small class="time-stamp">Pending</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="timeline-item" data-stage="quality">
+                                        <div class="timeline-icon">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <h6>Quality Check</h6>
+                                            <p class="text-muted">Ensuring perfection</p>
+                                            <small class="time-stamp">Pending</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="timeline-item" data-stage="ready">
+                                        <div class="timeline-icon">
+                                            <i class="fas fa-bell"></i>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <h6>Ready to Serve</h6>
+                                            <p class="text-muted">Your order is ready!</p>
+                                            <small class="time-stamp">Pending</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Progress Bar -->
+                                <div class="brew-progress mt-4">
+                                    <div class="progress" style="height: 10px;">
+                                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                             role="progressbar" 
+                                             id="brewProgress" 
+                                             style="width: 40%">
+                                        </div>
+                                    </div>
+                                    <p class="text-center mt-2 text-muted">
+                                        <i class="fas fa-coffee me-2"></i>Brewing in progress...
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Barista Info -->
+                        <div class="card barista-card mb-4">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-2 text-center">
+                                        <div class="barista-avatar">
+                                            <i class="fas fa-user-tie"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <h5>Your Barista</h5>
+                                        <p class="mb-1"><strong id="baristaName">Ahmad Rizki</strong></p>
+                                        <p class="text-muted mb-0">
+                                            <i class="fas fa-award me-2"></i>Certified Barista • 5 years experience
+                                        </p>
+                                        <p class="mt-2 mb-0">
+                                            <i class="fas fa-comment-dots me-2"></i>
+                                            <em>"Dibuat khusus untuk Anda dengan sepenuh hati"</em>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Items -->
+                        <div class="card order-items-card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-list me-2"></i>Order Items</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-borderless">
+                                        <thead>
+                                            <tr>
+                                                <th>Item</th>
+                                                <th>Customization</th>
+                                                <th>Qty</th>
+                                                <th class="text-end">Price</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="orderItemsList">
+                                            <!-- Items will be loaded here -->
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="table-total">
+                                                <td colspan="3"><strong>Total</strong></td>
+                                                <td class="text-end"><strong id="orderTotal">Rp 0</strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- No Order Found -->
+                    <div id="noOrderFound" class="text-center py-5" style="display: none;">
+                        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                        <h4>Order Not Found</h4>
+                        <p class="text-muted">Please check your order ID and try again</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-5">
+        <div class="container">
+            <p class="text-center">&copy; 2024 Cafe Acumalaka by Naufal Dzakwan</p>
+        </div>
+    </footer>
+
+    <!-- Load main.js first for preloader -->
+    <script src="assets/js/main.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/tracking.js"></script>
+</body>
+</html>

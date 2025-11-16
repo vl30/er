@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir - Cafe Acumalaka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <style>
+        .product-card {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #eee;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .product-card img {
+            height: 120px;
+            object-fit: cover;
+        }
+        .category-btn {
+            transition: all 0.2s ease;
+        }
+        .category-btn.active {
+            background-color: #6f4e37;
+            color: white;
+            border-color: #6f4e37;
+        }
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 0.75rem 0;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            background: #f8f9fa;
+            cursor: pointer;
+            user-select: none;
+        }
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-left: none;
+            border-right: none;
+            height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar bg-dark text-white" style="width: 250px; min-height: 100vh;">
+            <div class="p-3">
+                <h5 class="text-center mb-4">Kasir</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="transaksi.html">
+                            <i class="fas fa-cash-register me-2"></i> Transaksi
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="riwayat.html">
+                            <i class="fas fa-history me-2"></i> Riwayat Transaksi
+                        </a>
+                    </li>
+                    <li class="nav-item mt-4">
+                        <a class="nav-link text-danger" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Kasir</h2>
+                <div class="text-end">
+                    <span class="me-3">Halo, <strong id="userName">Kasir</strong></span>
+                    <span class="badge bg-success">Kasir</span>
+                    <div class="text-muted small" id="currentDateTime"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Product List -->
+                <div class="col-md-8">
+                    <!-- Category Filter -->
+                    <div class="mb-3">
+                        <div class="btn-group w-100" role="group">
+                            <button type="button" class="btn btn-outline-secondary category-btn active" data-category="all">Semua</button>
+                            <button type="button" class="btn btn-outline-secondary category-btn" data-category="coffee">Kopi</button>
+                            <button type="button" class="btn btn-outline-secondary category-btn" data-category="food">Makanan</button>
+                            <button type="button" class="btn btn-outline-secondary category-btn" data-category="snack">Snack</button>
+                        </div>
+                    </div>
+
+                    <!-- Product Grid -->
+                    <div class="row" id="productGrid">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Shopping Cart -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Keranjang</h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                                <table class="table table-hover mb-0">
+                                    <thead class="sticky-top bg-light">
+                                        <tr>
+                                            <th>Item</th>
+                                            <th class="text-end">Qty</th>
+                                            <th class="text-end">Total</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cartItems">
+                                        <!-- Cart items will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="p-3 border-top">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">Rp 0</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span>Pajak (10%):</span>
+                                    <span id="tax">Rp 0</span>
+                                </div>
+                                <div class="d-flex justify-content-between fw-bold">
+                                    <span>Total:</span>
+                                    <span id="total">Rp 0</span>
+                                </div>
+                                <button class="btn btn-primary w-100 mt-3" id="checkoutBtn">
+                                    <i class="fas fa-credit-card me-2"></i> Bayar Sekarang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Pembayaran</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Total Pembayaran</label>
+                        <input type="text" class="form-control form-control-lg fw-bold" id="totalAmount" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Jumlah Uang</label>
+                        <input type="number" class="form-control form-control-lg" id="cashAmount" placeholder="0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kembalian</label>
+                        <input type="text" class="form-control form-control-lg fw-bold text-success" id="changeAmount" readonly>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-success" id="confirmPaymentBtn">Konfirmasi Pembayaran</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="modal fade" id="receiptModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Struk Pembayaran</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="receiptContent">
+                    <!-- Receipt content will be generated here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-print me-2"></i>Cetak
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script>
+        // Check if user is kasir
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!checkAuth('kasir')) {
+                return;
+            }
+
+            // Set user info
+            const user = JSON.parse(sessionStorage.getItem('user'));
+            if (user) {
+                document.getElementById('userName').textContent = user.name;
+            }
+
+            // Update date and time
+            function updateDateTime() {
+                const now = new Date();
+                const options = { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                };
+                document.getElementById('currentDateTime').textContent = now.toLocaleDateString('id-ID', options);
+            }
+            
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+
+            // Sample product data
+            const products = [
+                { id: 1, name: 'Espresso', price: 18000, category: 'coffee', image: '../assets/img/espresso.jpg' },
+                { id: 2, name: 'Cappuccino', price: 25000, category: 'coffee', image: '../assets/img/cappuccino.jpg' },
+                { id: 3, name: 'Latte', price: 28000, category: 'coffee', image: '../assets/img/latte.jpg' },
+                { id: 4, name: 'Americano', price: 20000, category: 'coffee', image: '../assets/img/americano.jpg' },
+                { id: 5, name: 'Mocha', price: 30000, category: 'coffee', image: '../assets/img/mocha.jpg' },
+                { id: 6, name: 'Nasi Goreng', price: 35000, category: 'food', image: '../assets/img/nasi-goreng.jpg' },
+                { id: 7, name: 'Mie Goreng', price: 30000, category: 'food', image: '../assets/img/mie-goreng.jpg' },
+                { id: 8, name: 'Sandwich', price: 25000, category: 'food', image: '../assets/img/sandwich.jpg' },
+                { id: 9, name: 'Croissant', price: 20000, category: 'snack', image: '../assets/img/croissant.jpg' },
+                { id: 10, name: 'Donat', price: 15000, category: 'snack', image: '../assets/img/donut.jpg' },
+                { id: 11, name: 'Brownies', price: 18000, category: 'snack', image: '../assets/img/brownies.jpg' },
+                { id: 12, name: 'Pancake', price: 25000, category: 'snack', image: '../assets/img/pancake.jpg' }
+            ];
+
+            // Shopping cart
+            let cart = [];
+
+            // DOM elements
+            const productGrid = document.getElementById('productGrid');
+            const cartItems = document.getElementById('cartItems');
+            const subtotalEl = document.getElementById('subtotal');
+            const taxEl = document.getElementById('tax');
+            const totalEl = document.getElementById('total');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+            const receiptModal = new bootstrap.Modal(document.getElementById('receiptModal'));
+
+            // Initialize the app
+            function init() {
+                renderProducts('all');
+                renderCart();
+                setupEventListeners();
+            }
+
+            // Render products based on category
+            function renderProducts(category) {
+                productGrid.innerHTML = '';
+                
+                const filteredProducts = category === 'all' 
+                    ? products 
+                    : products.filter(product => product.category === category);
+                
+                if (filteredProducts.length === 0) {
+                    productGrid.innerHTML = '<div class="col-12 text-center py-5">Tidak ada produk</div>';
+                    return;
+                }
+                
+                filteredProducts.forEach(product => {
+                    const productEl = document.createElement('div');
+                    productEl.className = 'col-md-4 col-6 mb-3';
+                    productEl.innerHTML = `
+                        <div class="card product-card h-100" data-id="${product.id}">
+                            <img src="${product.image}" class="card-img-top" alt="${product.name}" onerror="this.src='../assets/img/placeholder.jpg'">
+                            <div class="card-body">
+                                <h6 class="card-title mb-1">${product.name}</h6>
+                                <p class="card-text text-primary fw-bold mb-0">Rp ${product.price.toLocaleString('id-ID')}</p>
+                            </div>
+                        </div>
+                    `;
+                    productGrid.appendChild(productEl);
+                });
+            }
+
+            // Render cart
+            function renderCart() {
+                cartItems.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItems.innerHTML = '<tr><td colspan="4" class="text-center py-3">Keranjang kosong</td></tr>';
+                    checkoutBtn.disabled = true;
+                } else {
+                    cart.forEach((item, index) => {
+                        const tr = document.createElement('tr');
+                        tr.className = 'cart-item';
+                        tr.innerHTML = `
+                            <td>${item.name}</td>
+                            <td class="text-end">
+                                <div class="d-flex align-items-center justify-content-end">
+                                    <div class="quantity-btn minus" data-index="${index}">-</div>
+                                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-index="${index}">
+                                    <div class="quantity-btn plus" data-index="${index}">+</div>
+                                </div>
+                            </td>
+                            <td class="text-end">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-danger remove-item" data-index="${index}">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </td>
+                        `;
+                        cartItems.appendChild(tr);
+                    });
+                    checkoutBtn.disabled = false;
+                }
+                
+                updateTotals();
+            }
+
+            // Update cart totals
+            function updateTotals() {
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const tax = Math.round(subtotal * 0.1);
+                const total = subtotal + tax;
+                
+                subtotalEl.textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+                taxEl.textContent = `Rp ${tax.toLocaleString('id-ID')}`;
+                totalEl.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+                
+                return { subtotal, tax, total };
+            }
+
+            // Setup event listeners
+            function setupEventListeners() {
+                // Category filter
+                categoryBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const category = this.getAttribute('data-category');
+                        categoryBtones.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        renderProducts(category);
+                    });
+                });
+                
+                // Add to cart
+                productGrid.addEventListener('click', function(e) {
+                    const productCard = e.target.closest('.product-card');
+                    if (!productCard) return;
+                    
+                    const productId = parseInt(productCard.getAttribute('data-id'));
+                    const product = products.find(p => p.id === productId);
+                    
+                    if (product) {
+                        addToCart(product);
+                    }
+                });
+                
+                // Cart quantity controls
+                cartItems.addEventListener('click', function(e) {
+                    const target = e.target.closest('.quantity-btn') || e.target.closest('.remove-item');
+                    if (!target) return;
+                    
+                    const index = parseInt(target.getAttribute('data-index'));
+                    
+                    if (target.classList.contains('minus')) {
+                        updateQuantity(index, cart[index].quantity - 1);
+                    } else if (target.classList.contains('plus')) {
+                        updateQuantity(index, cart[index].quantity + 1);
+                    } else if (target.classList.contains('remove-item')) {
+                        removeFromCart(index);
+                    }
+                });
+                
+                // Quantity input change
+                cartItems.addEventListener('change', function(e) {
+                    if (e.target.classList.contains('quantity-input')) {
+                        const index = parseInt(e.target.getAttribute('data-index'));
+                        const newQuantity = parseInt(e.target.value) || 1;
+                        updateQuantity(index, newQuantity);
+                    }
+                });
+                
+                // Checkout button
+                checkoutBtn.addEventListener('click', function() {
+                    if (cart.length === 0) return;
+                    
+                    const { total } = updateTotals();
+                    document.getElementById('totalAmount').value = `Rp ${total.toLocaleString('id-ID')}`;
+                    document.getElementById('cashAmount').value = '';
+                    document.getElementById('changeAmount').value = 'Rp 0';
+                    
+                    paymentModal.show();
+                });
+                
+                // Cash amount input
+                document.getElementById('cashAmount').addEventListener('input', function() {
+                    const cash = parseInt(this.value) || 0;
+                    const total = parseInt(document.getElementById('totalAmount').value.replace(/\D/g, '')) || 0;
+                    const change = cash - total;
+                    
+                    document.getElementById('changeAmount').value = change >= 0 
+                        ? `Rp ${change.toLocaleString('id-ID')}` 
+                        : `-Rp ${Math.abs(change).toLocaleString('id-ID')}`;
+                });
+                
+                // Confirm payment
+                document.getElementById('confirmPaymentBtn').addEventListener('click', function() {
+                    const cash = parseInt(document.getElementById('cashAmount').value) || 0;
+                    const total = parseInt(document.getElementById('totalAmount').value.replace(/\D/g, '')) || 0;
+                    
+                    if (cash < total) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Uang Kurang',
+                            text: 'Jumlah uang tidak mencukupi',
+                            confirmButtonColor: '#6f4e37'
+                        });
+                        return;
+                    }
+                    
+                    // Generate receipt
+                    generateReceipt(cash, total);
+                    paymentModal.hide();
+                    receiptModal.show();
+                    
+                    // Clear cart after successful payment
+                    cart = [];
+                    renderCart();
+                });
+            }
+
+            // Add item to cart
+            function addToCart(product) {
+                const existingItem = cart.find(item => item.id === product.id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        quantity: 1
+                    });
+                }
+                
+                renderCart();
+                
+                // Show success message
+                const toast = document.createElement('div');
+                toast.className = 'position-fixed bottom-0 end-0 m-3 toast show';
+                toast.style.zIndex = '1100';
+                toast.innerHTML = `
+                    <div class="toast-header">
+                        <strong class="me-auto">Berhasil</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body">
+                        ${product.name} telah ditambahkan ke keranjang
+                    </div>
+                `;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            // Update item quantity
+            function updateQuantity(index, newQuantity) {
+                if (newQuantity < 1) {
+                    removeFromCart(index);
+                    return;
+                }
+                
+                cart[index].quantity = newQuantity;
+                renderCart();
+            }
+
+            // Remove item from cart
+            function removeFromCart(index) {
+                cart.splice(index, 1);
+                renderCart();
+            }
+
+            // Generate receipt
+            function generateReceipt(cash, total) {
+                const now = new Date();
+                const change = cash - total;
+                
+                let receiptHtml = `
+                    <div class="text-center mb-3">
+                        <h4>Cafe Acumalaka</h4>
+                        <p class="mb-1">Jl. Contoh No. 123, Kota Bandung</p>
+                        <p class="mb-1">Telp: (022) 1234567</p>
+                        <p class="mb-3">${now.toLocaleString('id-ID', { 
+                            weekday: 'long', 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })}</p>
+                        <hr>
+                    </div>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th class="text-end">Qty</th>
+                                <th class="text-end">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                cart.forEach(item => {
+                    receiptHtml += `
+                        <tr>
+                            <td>${item.name}</td>
+                            <td class="text-end">${item.quantity}</td>
+                            <td class="text-end">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</td>
+                        </tr>
+                    `;
+                });
+                
+                receiptHtml += `
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="2">Subtotal</th>
+                                <th class="text-end">Rp ${(total / 1.1).toLocaleString('id-ID')}</th>
+                            </tr>
+                            <tr>
+                                <th colspan="2">Pajak (10%)</th>
+                                <th class="text-end">Rp ${(total - (total / 1.1)).toLocaleString('id-ID')}</th>
+                            </tr>
+                            <tr>
+                                <th colspan="2">Total</th>
+                                <th class="text-end">Rp ${total.toLocaleString('id-ID')}</th>
+                            </tr>
+                            <tr>
+                                <th colspan="2">Tunai</th>
+                                <th class="text-end">Rp ${cash.toLocaleString('id-ID')}</th>
+                            </tr>
+                            <tr>
+                                <th colspan="2">Kembali</th>
+                                <th class="text-end">Rp ${change.toLocaleString('id-ID')}</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <hr>
+                    <div class="text-center">
+                        <p class="mb-0">Terima kasih atas kunjungan Anda</p>
+                        <p class="mb-0">www.cafeacumalaka.com</p>
+                    </div>
+                `;
+                
+                document.getElementById('receiptContent').innerHTML = receiptHtml;
+            }
+            
+            // Initialize the app
+            init();
+        });
+    </script>
+</body>
+</html>

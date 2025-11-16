@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Now - Cafe Acumalaka</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/order.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="coffee-cup-loader">
+            <div class="cup">
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="steam"></div>
+            </div>
+            <p class="loading-text" id="loadingQuote">Brewing Excellence...</p>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/logo.svg" alt="Cafe Acumalaka" class="logo-img">
+                <span class="brand-text">Cafe Acumalaka</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="pesan.html">Order Now</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lacak-pesanan.html">Track Order</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kasir.html">Kasir</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="order-container">
+        <div class="container py-5 mt-5">
+            <div class="row">
+                <!-- Order Steps Progress -->
+                <div class="col-12 mb-4">
+                    <div class="order-steps">
+                        <div class="step active" data-step="1">
+                            <div class="step-icon"><i class="fas fa-chair"></i></div>
+                            <div class="step-label">Select Table</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="2">
+                            <div class="step-icon"><i class="fas fa-coffee"></i></div>
+                            <div class="step-label">Choose Items</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="3">
+                            <div class="step-icon"><i class="fas fa-sliders-h"></i></div>
+                            <div class="step-label">Customize</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="4">
+                            <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="step-label">Confirm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-lg-8">
+                    <!-- Step 1: Table Selection -->
+                    <div class="order-step-content active" id="step1">
+                        <div class="card order-card">
+                            <div class="card-header">
+                                <h4><i class="fas fa-chair me-2"></i>Select Your Table</h4>
+                                <p class="mb-0">Choose your preferred seating</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="cafe-layout">
+                                    <div class="row g-3">
+                                        <div class="col-md-4 col-sm-6" data-table="1">
+                                            <div class="table-card available">
+                                                <div class="table-icon"><i class="fas fa-chair"></i></div>
+                                                <div class="table-info">
+                                                    <h5>Table 1</h5>
+                                                    <p class="table-name">Window View</p>
+                                                    <span class="table-status available">Available</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 col-sm-6" data-table="2">
+                                            <div class="table-card available">
+                                                <div class="table-icon"><i class="fas fa-couch"></i></div>
+                                                <div class="table-info">
+                                                    <h5>Table 2</h5>
+                                                    <p class="table-name">Cozy Corner</p>
+                                                    <span class="table-status available">Available</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 col-sm-6" data-table="3">
+                                            <div class="table-card occupied">
+                                                <div class="table-icon"><i class="fas fa-chair"></i></div>
+                                                <div class="table-info">
+                                                    <h5>Table 3</h5>
+                                                    <p class="table-name">Center Stage</p>
+                                                    <span class="table-status occupied">Occupied</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 col-sm-6" data-table="4">
+                                            <div class="table-card available">
+                                                <div class="table-icon"><i class="fas fa-chair"></i></div>
+                                                <div class="table-info">
+                                                    <h5>Table 4</h5>
+                                                    <p class="table-name">Quiet Zone</p>
+                                                    <span class="table-status available">Available</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 col-sm-6" data-table="5">
+                                            <div class="table-card available">
+                                                <div class="table-icon"><i class="fas fa-users"></i></div>
+                                                <div class="table-info">
+                                                    <h5>Table 5</h5>
+                                                    <p class="table-name">Group Table</p>
+                                                    <span class="table-status available">Available</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 col-sm-6" data-table="6">
+                                            <div class="table-card available">
+                                                <div class="table-icon"><i class="fas fa-laptop"></i></div>
+                                                <div class="table-info">
+                                                    <h5>Table 6</h5>
+                                                    <p class="table-name">Work Station</p>
+                                                    <span class="table-status available">Available</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="session-duration mt-4">
+                                    <h5 class="mb-3">Duration</h5>
+                                    <div class="btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="duration" id="quick" value="quick" checked>
+                                        <label class="btn btn-outline-primary" for="quick">
+                                            <i class="fas fa-clock me-2"></i>Quick Coffee (30 min)
+                                        </label>
+                                        
+                                        <input type="radio" class="btn-check" name="duration" id="work" value="work">
+                                        <label class="btn btn-outline-primary" for="work">
+                                            <i class="fas fa-briefcase me-2"></i>Work Session (2 hours)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Menu Selection -->
+                    <div class="order-step-content" id="step2">
+                        <div class="card order-card">
+                            <div class="card-header">
+                                <h4><i class="fas fa-coffee me-2"></i>Choose Your Items</h4>
+                                <div class="search-box mt-2">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="menuSearch" placeholder="Search menu...">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="menu-categories mb-4">
+                                    <button class="btn btn-category active" data-category="all">All</button>
+                                    <button class="btn btn-category" data-category="coffee">Coffee</button>
+                                    <button class="btn btn-category" data-category="non-coffee">Non-Coffee</button>
+                                    <button class="btn btn-category" data-category="food">Food</button>
+                                </div>
+                                
+                                <div class="menu-items-grid" id="menuItems">
+                                    <!-- Menu items will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Customization -->
+                    <div class="order-step-content" id="step3">
+                        <div class="card order-card">
+                            <div class="card-header">
+                                <h4><i class="fas fa-sliders-h me-2"></i>Customize Your Order</h4>
+                            </div>
+                            <div class="card-body" id="customizationArea">
+                                <p class="text-muted">Select items to customize</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Confirmation -->
+                    <div class="order-step-content" id="step4">
+                        <div class="card order-card">
+                            <div class="card-header">
+                                <h4><i class="fas fa-check-circle me-2"></i>Confirm Your Order</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="order-summary-detail" id="orderSummaryDetail">
+                                    <!-- Order details will be shown here -->
+                                </div>
+                                
+                                <div class="special-instructions mt-4">
+                                    <label class="form-label"><i class="fas fa-comment-dots me-2"></i>Special Instructions</label>
+                                    <textarea class="form-control" id="specialInstructions" rows="3" placeholder="Any special requests? (Optional)"></textarea>
+                                </div>
+                                
+                                <div class="customer-info mt-4">
+                                    <label class="form-label"><i class="fas fa-user me-2"></i>Your Name</label>
+                                    <input type="text" class="form-control" id="customerName" placeholder="Enter your name">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <div class="col-lg-4">
+                    <div class="order-summary sticky-top">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-receipt me-2"></i>Order Summary</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="selected-table mb-3" id="selectedTableInfo">
+                                    <p class="text-muted mb-0">No table selected</p>
+                                </div>
+                                
+                                <div class="order-items" id="orderItems">
+                                    <div class="empty-order">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <p>No items added</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="order-totals mt-3">
+                                    <div class="total-row">
+                                        <span>Subtotal</span>
+                                        <span id="subtotal">Rp 0</span>
+                                    </div>
+                                    <div class="total-row">
+                                        <span>Tax (10%)</span>
+                                        <span id="tax">Rp 0</span>
+                                    </div>
+                                    <div class="total-row total">
+                                        <span>Total</span>
+                                        <span id="total">Rp 0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-primary w-100" id="nextStepBtn" disabled>
+                                    <i class="fas fa-arrow-right me-2"></i>Next Step
+                                </button>
+                                <button class="btn btn-outline-secondary w-100 mt-2" id="prevStepBtn" style="display: none;">
+                                    <i class="fas fa-arrow-left me-2"></i>Previous
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load main.js first for preloader -->
+    <script src="assets/js/main.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/order.js"></script>
+</body>
+</html>

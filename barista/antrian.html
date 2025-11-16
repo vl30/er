@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antrian Pesanan - Cafe Acumalaka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <style>
+        .order-card {
+            transition: all 0.3s ease;
+            border-left: 5px solid #6f4e37;
+        }
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .order-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+        }
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-processing {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        .status-ready {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .item-list {
+            list-style: none;
+            padding: 0;
+        }
+        .item-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .item-list li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar bg-dark text-white" style="width: 200px; min-height: 100vh;">
+            <div class="p-3">
+                <h5 class="text-center mb-4">Barista Panel</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="antrian.html">
+                            <i class="fas fa-list-ul me-2"></i> Antrian Pesanan
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="riwayat.html">
+                            <i class="fas fa-history me-2"></i> Riwayat
+                        </a>
+                    </li>
+                    <li class="nav-item mt-4">
+                        <a class="nav-link text-danger" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Antrian Pesanan</h2>
+                <div class="text-end">
+                    <span class="me-3">Halo, <strong id="userName">Barista</strong></span>
+                    <span class="badge bg-warning text-dark">Barista</span>
+                </div>
+            </div>
+
+            <!-- Order Queue -->
+            <div class="row">
+                <!-- Pending Orders -->
+                <div class="col-md-4">
+                    <h4 class="mb-3">Menunggu</h4>
+                    <div id="pendingOrders">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- In Progress Orders -->
+                <div class="col-md-4">
+                    <h4 class="mb-3">Sedang Diproses</h4>
+                    <div id="processingOrders">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Ready Orders -->
+                <div class="col-md-4">
+                    <h4 class="mb-3">Siap Diantar</h4>
+                    <div id="readyOrders">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal fade" id="orderDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detail Pesanan #<span id="orderId"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <strong>Pelanggan:</strong> <span id="customerName"></span><br>
+                        <strong>Waktu Pesan:</strong> <span id="orderTime"></span>
+                    </div>
+                    <h6>Pesanan:</h6>
+                    <ul class="item-list" id="orderItems">
+                        <!-- Will be populated by JavaScript -->
+                    </ul>
+                    <div class="mt-3">
+                        <strong>Catatan:</strong>
+                        <p id="orderNotes" class="mb-0">-</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-primary" id="processOrderBtn">Proses Pesanan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script>
+        // Check if user is barista
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!checkAuth('barista')) {
+                return;
+            }
+
+            // Set user info
+            const user = JSON.parse(sessionStorage.getItem('user'));
+            if (user) {
+                document.getElementById('userName').textContent = user.name;
+            }
+
+            // Sample orders data - in real app, this would come from an API
+            const orders = [
+                {
+                    id: 'ORD-001',
+                    customer: 'John Doe',
+                    time: '10:30',
+                    status: 'pending',
+                    items: [
+                        { name: 'Espresso', quantity: 1, notes: 'Extra hot' },
+                        { name: 'Cappuccino', quantity: 2 }
+                    ],
+                    notes: 'Meja 5'
+                },
+                {
+                    id: 'ORD-002',
+                    customer: 'Jane Smith',
+                    time: '10:35',
+                    status: 'processing',
+                    items: [
+                        { name: 'Latte', quantity: 1, notes: 'No sugar' },
+                        { name: 'Croissant', quantity: 1 }
+                    ]
+                },
+                {
+                    id: 'ORD-003',
+                    customer: 'Michael Brown',
+                    time: '10:40',
+                    status: 'ready',
+                    items: [
+                        { name: 'Americano', quantity: 1, notes: 'Extra shot' },
+                        { name: 'Blueberry Muffin', quantity: 1 }
+                    ]
+                }
+            ];
+
+            // Render orders
+            function renderOrders() {
+                const pendingContainer = document.getElementById('pendingOrders');
+                const processingContainer = document.getElementById('processingOrders');
+                const readyContainer = document.getElementById('readyOrders');
+                
+                pendingContainer.innerHTML = '';
+                processingContainer.innerHTML = '';
+                readyContainer.innerHTML = '';
+                
+                orders.forEach(order => {
+                    const orderElement = createOrderCard(order);
+                    
+                    if (order.status === 'pending') {
+                        pendingContainer.appendChild(orderElement);
+                    } else if (order.status === 'processing') {
+                        processingContainer.appendChild(orderElement);
+                    } else if (order.status === 'ready') {
+                        readyContainer.appendChild(orderElement);
+                    }
+                });
+                
+                // If no orders in a column
+                if (pendingContainer.children.length === 0) {
+                    pendingContainer.innerHTML = '<div class="alert alert-info">Tidak ada pesanan</div>';
+                }
+                if (processingContainer.children.length === 0) {
+                    processingContainer.innerHTML = '<div class="alert alert-info">Tidak ada pesanan</div>';
+                }
+                if (readyContainer.children.length === 0) {
+                    readyContainer.innerHTML = '<div class="alert alert-info">Tidak ada pesanan</div>';
+                }
+            }
+            
+            // Create order card
+            function createOrderCard(order) {
+                const card = document.createElement('div');
+                card.className = 'card mb-3 order-card';
+                card.style.cursor = 'pointer';
+                
+                let statusClass = '';
+                let statusText = '';
+                
+                if (order.status === 'pending') {
+                    statusClass = 'status-pending';
+                    statusText = 'Menunggu';
+                } else if (order.status === 'processing') {
+                    statusClass = 'status-processing';
+                    statusText = 'Diproses';
+                } else {
+                    statusClass = 'status-ready';
+                    statusText = 'Siap';
+                }
+                
+                card.innerHTML = `
+                    <div class="card-body">
+                        <span class="order-status ${statusClass}">${statusText}</span>
+                        <h5 class="card-title mb-1">#${order.id}</h5>
+                        <p class="card-text mb-1"><small class="text-muted">${order.customer}</small></p>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                <i class="far fa-clock me-1"></i> ${order.time}
+                            </small>
+                        </p>
+                        <button class="btn btn-sm btn-outline-primary w-100 view-detail" data-id="${order.id}">
+                            Lihat Detail
+                        </button>
+                    </div>
+                `;
+                
+                return card;
+            }
+            
+            // Initialize
+            renderOrders();
+            
+            // Handle view detail button click
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('view-detail')) {
+                    const orderId = e.target.getAttribute('data-id');
+                    const order = orders.find(o => o.id === orderId);
+                    
+                    if (order) {
+                        showOrderDetail(order);
+                    }
+                }
+            });
+            
+            // Show order detail in modal
+            function showOrderDetail(order) {
+                document.getElementById('orderId').textContent = order.id;
+                document.getElementById('customerName').textContent = order.customer;
+                document.getElementById('orderTime').textContent = order.time;
+                document.getElementById('orderNotes').textContent = order.notes || '-';
+                
+                const orderItems = document.getElementById('orderItems');
+                orderItems.innerHTML = '';
+                
+                order.items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <div class="d-flex justify-content-between">
+                            <span>${item.quantity}x ${item.name}</span>
+                            <small class="text-muted">${item.notes || ''}</small>
+                        </div>
+                    `;
+                    orderItems.appendChild(li);
+                });
+                
+                // Update process button based on order status
+                const processBtn = document.getElementById('processOrderBtn');
+                if (order.status === 'pending') {
+                    processBtn.textContent = 'Proses Pesanan';
+                    processBtn.className = 'btn btn-primary';
+                    processBtn.onclick = function() {
+                        updateOrderStatus(order.id, 'processing');
+                    };
+                } else if (order.status === 'processing') {
+                    processBtn.textContent = 'Tandai Selesai';
+                    processBtn.className = 'btn btn-success';
+                    processBtn.onclick = function() {
+                        updateOrderStatus(order.id, 'ready');
+                    };
+                } else {
+                    processBtn.style.display = 'none';
+                }
+                
+                // Show modal
+                const modal = new bootstrap.Modal(document.getElementById('orderDetailModal'));
+                modal.show();
+            }
+            
+            // Update order status
+            function updateOrderStatus(orderId, newStatus) {
+                const order = orders.find(o => o.id === orderId);
+                if (order) {
+                    order.status = newStatus;
+                    renderOrders();
+                    
+                    // Close modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('orderDetailModal'));
+                    modal.hide();
+                    
+                    // Show success message
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil',
+                        text: 'Status pesanan berhasil diperbarui',
+                        confirmButtonColor: '#6f4e37'
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+/* ===================================
+   PAYMENT METHOD STYLES
+   =================================== */
+
+.payment-method-section {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.payment-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 90px;
+}
+
+.payment-option:hover {
+    border-color: #8B4513;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.payment-option.active {
+    border-color: #8B4513;
+    background: linear-gradient(135deg, #8B4513, #D2691E);
+    color: white;
+}
+
+.payment-option i {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.payment-option span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.payment-option.active i,
+.payment-option.active span {
+    color: white;
+}
+
+/* Cash Payment Details */
+#cashPaymentDetails {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+#amountPaid {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+#changeDisplay {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Quick Amount Buttons */
+.quick-amounts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.quick-amount-btn {
+    padding: 0.5rem;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick-amount-btn:hover {
+    background: #8B4513;
+    color: white;
+    border-color: #8B4513;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+    
+    .payment-option {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1rem;
+        min-height: auto;
+    }
+    
+    .payment-option i {
+        margin-bottom: 0;
+    }
+}

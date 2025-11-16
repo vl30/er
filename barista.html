@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barista Dashboard - Cafe Acumalaka</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <style>
+        .barista-status-card {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .status-online { background: #28a745; }
+        .status-offline { background: #6c757d; }
+        .status-break { background: #ffc107; color: #000; }
+        .order-card-barista {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        .order-card-barista:hover {
+            border-color: #8B4513;
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.1);
+        }
+        .order-card-barista.assigned {
+            border-color: #007bff;
+            background: #f0f8ff;
+        }
+        .order-card-barista.preparing {
+            border-color: #ffc107;
+            background: #fffbf0;
+        }
+        .timeline-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .timeline-btn {
+            flex: 1;
+            min-width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="coffee-cup-loader">
+            <div class="cup">
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="steam"></div>
+            </div>
+            <p class="loading-text" id="loadingQuote">Loading Barista Panel...</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center">
+                    <img src="assets/img/logo.svg" alt="Logo" class="me-3" style="height: 40px;">
+                    <div>
+                        <h5 class="mb-0">Barista Dashboard</h5>
+                        <small class="text-muted">Cafe Acumalaka</small>
+                    </div>
+                </div>
+                
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    <div id="baristaInfo" class="text-end">
+                        <strong id="baristaName">Loading...</strong>
+                        <div id="baristaStatus" class="status-badge status-offline">Offline</div>
+                    </div>
+                    <button class="btn btn-outline-primary" id="toggleBreakBtn">
+                        <i class="fas fa-coffee me-2"></i>Istirahat
+                    </button>
+                    <a href="index.html" class="btn btn-outline-secondary">
+                        <i class="fas fa-home me-2"></i>Home
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid py-4">
+            <!-- Status Card -->
+            <div class="barista-status-card">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h4 class="mb-2">Selamat Datang, <span id="baristaNameCard">Barista</span></h4>
+                        <p class="mb-0">Status: <span id="baristaStatusText">Offline</span></p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="mb-2">
+                            <strong>Pesanan Aktif:</strong> <span id="activeOrdersCount">0</span>
+                        </div>
+                        <div>
+                            <strong>Total Selesai:</strong> <span id="completedOrdersCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Orders Section -->
+            <div class="card mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Pesanan Saya</h5>
+                </div>
+                <div class="card-body">
+                    <div id="myOrdersContainer">
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-inbox fa-3x mb-3"></i>
+                            <p>Belum ada pesanan yang ditugaskan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Orders Section -->
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Pesanan Tersedia</h5>
+                </div>
+                <div class="card-body">
+                    <div id="availableOrdersContainer">
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-coffee fa-3x mb-3"></i>
+                            <p>Belum ada pesanan tersedia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal fade" id="orderDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detail Pesanan <span id="modalOrderId"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <strong>Customer:</strong> <span id="modalCustomerName"></span><br>
+                        <strong>Table:</strong> <span id="modalTable"></span><br>
+                        <strong>Status:</strong> <span id="modalStatus" class="badge"></span>
+                    </div>
+                    
+                    <h6>Items:</h6>
+                    <div id="modalItems" class="mb-3"></div>
+                    
+                    <h6>Production Timeline:</h6>
+                    <div class="timeline-controls">
+                        <button class="btn btn-sm btn-outline-primary timeline-btn" data-stage="received" disabled>
+                            <i class="fas fa-check-circle me-2"></i>Received
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary timeline-btn" data-stage="grinding">
+                            <i class="fas fa-cog me-2"></i>Grinding
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary timeline-btn" data-stage="brewing">
+                            <i class="fas fa-coffee me-2"></i>Brewing
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary timeline-btn" data-stage="quality">
+                            <i class="fas fa-star me-2"></i>Quality Check
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary timeline-btn" data-stage="ready">
+                            <i class="fas fa-bell me-2"></i>Ready
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="rejectOrderBtn">
+                        <i class="fas fa-times me-2"></i>Tolak Pesanan
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load main.js first -->
+    <script src="assets/js/main.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/barista.js"></script>
+</body>
+</html>
+

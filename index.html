@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<meta
+			name="description"
+			content="Cafe Acumalaka - Modern Coffee Experience by Naufal Dzakwan"
+		/>
+		<title>Cafe Acumalaka - Modern Coffee Experience</title>
+
+		<!-- Favicon -->
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="assets/img/favicon.svg"
+		/>
+
+		<!-- Google Fonts -->
+		<link
+			rel="preconnect"
+			href="https://fonts.googleapis.com"
+		/>
+		<link
+			rel="preconnect"
+			href="https://fonts.gstatic.com"
+			crossorigin
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!-- Bootstrap 5.3.0 -->
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+		/>
+
+		<!-- Font Awesome -->
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+		/>
+
+		<!-- AOS Animation -->
+		<link
+			href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+			rel="stylesheet"
+		/>
+
+		<!-- Animate.css -->
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+		/>
+
+		<!-- Custom CSS -->
+		<link
+			rel="stylesheet"
+			href="assets/css/style.css"
+		/>
+		<link
+			rel="stylesheet"
+			href="assets/css/animations.css"
+		/>
+	</head>
+	<body>
+		<!-- Preloader -->
+		<div id="preloader">
+			<div class="coffee-cup-loader">
+				<div class="cup">
+					<div class="steam"></div>
+					<div class="steam"></div>
+					<div class="steam"></div>
+				</div>
+				<p
+					class="loading-text"
+					id="loadingQuote"
+				>
+					Brewing Excellence...
+				</p>
+			</div>
+		</div>
+
+		<!-- Navigation -->
+		<nav
+			class="navbar navbar-expand-lg navbar-dark fixed-top"
+			id="mainNav"
+		>
+			<div class="container">
+				<a
+					class="navbar-brand"
+					href="index.html"
+				>
+					<img
+						src="assets/img/logo.svg"
+						alt="Cafe Acumalaka"
+						class="logo-img"
+					/>
+					<span class="brand-text">Cafe Acumalaka</span>
+				</a>
+				<button
+					class="navbar-toggler"
+					type="button"
+					data-bs-toggle="collapse"
+					data-bs-target="#navbarNav"
+				>
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div
+					class="collapse navbar-collapse"
+					id="navbarNav"
+				>
+					<ul class="navbar-nav ms-auto">
+						<li class="nav-item">
+							<a
+								class="nav-link active"
+								href="index.html"
+								>Home</a
+							>
+						</li>
+						<li class="nav-item">
+							<a
+								class="nav-link"
+								href="menu.html"
+								>Menu</a
+							>
+						</li>
+						<li class="nav-item">
+							<a
+								class="nav-link"
+								href="pesan.html"
+								>Order Now</a
+							>
+						</li>
+						<li class="nav-item">
+							<a
+								class="nav-link"
+								href="lacak-pesanan.html"
+								>Track Order</a
+							>
+						</li>
+						<li class="nav-item">
+							<a
+								class="nav-link"
+								href="login.html"
+								>login</a
+							>
+						</li>
+					</ul>
+					<div class="ms-3">
+						<a
+							href="pesan.html"
+							class="btn btn-primary btn-order"
+						>
+							<i class="fas fa-coffee me-2"></i>Order Now
+						</a>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<!-- Hero Section -->
+		<section
+			id="hero"
+			class="hero-section"
+		>
+			<div class="hero-video-container">
+				<video
+					autoplay
+					muted
+					loop
+					playsinline
+					class="hero-video"
+				>
+					<source
+						src="assets/video/coffe.mp4"
+						type="video/mp4"
+					/>
+				</video>
+				<div class="hero-overlay"></div>
+			</div>
+
+			<div
+				class="particles-container"
+				id="particles-js"
+			></div>
+
+			<!-- Initial Hero View (Before Scroll) -->
+			<div
+				class="hero-content"
+				id="heroInitial"
+			>
+				<div class="hero-initial-wrapper">
+					<img
+						src="assets/img/logo.svg"
+						alt="Cafe Acumalaka"
+						class="hero-logo mb-4 animate__animated animate__zoomIn"
+					/>
+					<h1 class="hero-title-main animate__animated animate__fadeInDown">Cafe Acumalaka</h1>
+					<div class="scroll-indicator animate__animated animate__fadeInUp animate__delay-1s">
+						<div class="mouse-scroll">
+							<div class="mouse">
+								<div class="wheel"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Content After Scroll -->
+			<div
+				class="hero-content-scroll"
+				id="heroContent"
+			>
+				<div class="hero-content-wrapper">
+					<h1 class="hero-title">Cafe <span class="highlight">Acumalaka</span></h1>
+					<p class="hero-subtitle">Modern Coffee Experience</p>
+					<p class="hero-founder animate__animated animate__fadeInUp animate__delay-2s">Crafted by <span class="founder-name">Naufal Dzakwan</span></p>
+					<div class="hero-buttons animate__animated animate__fadeInUp animate__delay-3s">
+						<a
+							href="menu.html"
+							class="btn btn-hero btn-primary btn-lg"
+						>
+							<i class="fas fa-book-open me-2"></i>Explore Menu
+						</a>
+						<a
+							href="pesan.html"
+							class="btn btn-hero btn-outline-light btn-lg"
+						>
+							<i class="fas fa-shopping-cart me-2"></i>Order Now
+						</a>
+					</div>
+
+					<!-- Live Status -->
+					<div class="live-status animate__animated animate__fadeInUp animate__delay-4s">
+						<div class="status-card">
+							<span class="status-badge"> <i class="fas fa-circle pulse-dot"></i> Now Open </span>
+							<div class="status-info">
+								<div class="status-item">
+									<i class="fas fa-users"></i>
+									<span id="liveCustomers">84</span> Customers
+								</div>
+								<div class="status-item">
+									<i class="fas fa-star"></i>
+									Today's Special: <strong>Cold Brew Acumalaka</strong>
+								</div>
+								<div class="status-item">
+									<i class="fas fa-clock"></i>
+									<span id="liveClock">08:00 AM</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- About Section -->
+		<section
+			id="about"
+			class="about-section py-5"
+		>
+			<div class="container">
+				<div class="row align-items-center">
+					<div
+						class="col-lg-6 mb-4 mb-lg-0"
+						data-aos="fade-right"
+					>
+						<div class="about-image-wrapper">
+							<img
+								src="assets/img/founder.jpg"
+								alt="Naufal Dzakwan"
+								class="img-fluid rounded-4 shadow-lg"
+							/>
+							<div class="image-badge">
+								<i class="fas fa-award"></i>
+								<span>Est. 2024</span>
+							</div>
+						</div>
+					</div>
+					<div
+						class="col-lg-6"
+						data-aos="fade-left"
+					>
+						<div class="section-header mb-4">
+							<span class="section-tag">Our Story</span>
+							<h2 class="section-title">Founded by <span class="highlight">Naufal Dzakwan</span></h2>
+						</div>
+						<p class="lead mb-4">Perjalanan kopi terbaik dari biji ke cangkir</p>
+						<p class="text-muted mb-4">
+							Cafe Acumalaka lahir dari passion mendalam terhadap kopi berkualitas dan pengalaman pelanggan yang exceptional. Kami percaya setiap cangkir kopi adalah sebuah karya seni yang dibuat dengan dedikasi dan keahlian.
+						</p>
+
+						<!-- Stats -->
+						<div class="row g-4 mt-4">
+							<div class="col-6 col-md-4">
+								<div class="stat-card text-center">
+									<div class="stat-icon">
+										<i class="fas fa-coffee"></i>
+									</div>
+									<h3
+										class="stat-number"
+										data-count="100"
+									>
+										0
+									</h3>
+									<p class="stat-label">Coffee Varieties</p>
+								</div>
+							</div>
+							<div class="col-6 col-md-4">
+								<div class="stat-card text-center">
+									<div class="stat-icon">
+										<i class="fas fa-leaf"></i>
+									</div>
+									<h3 class="stat-number">100%</h3>
+									<p class="stat-label">Local Sourced</p>
+								</div>
+							</div>
+							<div class="col-6 col-md-4">
+								<div class="stat-card text-center">
+									<div class="stat-icon">
+										<i class="fas fa-users"></i>
+									</div>
+									<h3
+										class="stat-number"
+										data-count="5000"
+									>
+										0
+									</h3>
+									<p class="stat-label">Happy Customers</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Featured Menu Section -->
+		<section
+			id="featured-menu"
+			class="featured-menu-section py-5"
+		>
+			<div class="container">
+				<div
+					class="section-header text-center mb-5"
+					data-aos="fade-up"
+				>
+					<span class="section-tag">Our Specialties</span>
+					<h2 class="section-title">Signature <span class="highlight">Acumalaka</span> Blends</h2>
+					<p class="section-subtitle">Handcrafted beverages made with love and precision</p>
+				</div>
+
+				<div class="row g-4">
+					<!-- Product Card 1 -->
+					<div
+						class="col-lg-3 col-md-6"
+						data-aos="fade-up"
+						data-aos-delay="100"
+					>
+						<div class="product-card">
+							<div class="product-badge best-seller"><i class="fas fa-star"></i> Best Seller</div>
+							<div class="product-image">
+								<img
+									src="/assets/img/products/contoh.jpg"
+									alt="Acumalaka Signature"
+								/>
+								<div class="product-overlay">
+									<button class="btn btn-light btn-sm quick-view"><i class="fas fa-eye"></i> Quick View</button>
+								</div>
+							</div>
+							<div class="product-info">
+								<h4 class="product-name">Acumalaka Signature</h4>
+								<p class="product-desc">Espresso blend dengan notes chocolate & caramel</p>
+								<div class="product-footer">
+									<span class="product-price">Rp 35.000</span>
+									<button class="btn btn-primary btn-sm btn-add-cart">
+										<i class="fas fa-plus"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Product Card 2 -->
+					<div
+						class="col-lg-3 col-md-6"
+						data-aos="fade-up"
+						data-aos-delay="200"
+					>
+						<div class="product-card">
+							<div class="product-badge new"><i class="fas fa-sparkles"></i> New</div>
+							<div class="product-image">
+								<img
+									src="/assets/img/products/contoh.jpg"
+									alt="Cold Brew Acumalaka"
+								/>
+								<div class="product-overlay">
+									<button class="btn btn-light btn-sm quick-view"><i class="fas fa-eye"></i> Quick View</button>
+								</div>
+							</div>
+							<div class="product-info">
+								<h4 class="product-name">Cold Brew Acumalaka</h4>
+								<p class="product-desc">Smooth & refreshing cold brew 12 hours</p>
+								<div class="product-footer">
+									<span class="product-price">Rp 32.000</span>
+									<button class="btn btn-primary btn-sm btn-add-cart">
+										<i class="fas fa-plus"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Product Card 3 -->
+					<div
+						class="col-lg-3 col-md-6"
+						data-aos="fade-up"
+						data-aos-delay="300"
+					>
+						<div class="product-card">
+							<div class="product-image">
+								<img
+									src="/assets/img/products/contoh.jpg"
+									alt="Cappuccino Premium"
+								/>
+								<div class="product-overlay">
+									<button class="btn btn-light btn-sm quick-view"><i class="fas fa-eye"></i> Quick View</button>
+								</div>
+							</div>
+							<div class="product-info">
+								<h4 class="product-name">Cappuccino Premium</h4>
+								<p class="product-desc">Perfect balance espresso & microfoam</p>
+								<div class="product-footer">
+									<span class="product-price">Rp 30.000</span>
+									<button class="btn btn-primary btn-sm btn-add-cart">
+										<i class="fas fa-plus"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Product Card 4 -->
+					<div
+						class="col-lg-3 col-md-6"
+						data-aos="fade-up"
+						data-aos-delay="400"
+					>
+						<div class="product-card">
+							<div class="product-badge hot"><i class="fas fa-fire"></i> Hot</div>
+							<div class="product-image">
+								<img
+									src="/assets/img/products/contoh.jpg"
+									alt="Matcha Latte"
+								/>
+								<div class="product-overlay">
+									<button class="btn btn-light btn-sm quick-view"><i class="fas fa-eye"></i> Quick View</button>
+								</div>
+							</div>
+							<div class="product-info">
+								<h4 class="product-name">Matcha Latte Premium</h4>
+								<p class="product-desc">Japanese matcha dengan oat milk</p>
+								<div class="product-footer">
+									<span class="product-price">Rp 38.000</span>
+									<button class="btn btn-primary btn-sm btn-add-cart">
+										<i class="fas fa-plus"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div
+					class="text-center mt-5"
+					data-aos="fade-up"
+				>
+					<a
+						href="menu.html"
+						class="btn btn-primary btn-lg"
+					>
+						<i class="fas fa-th-large me-2"></i>View Full Menu
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Features Section -->
+		<section
+			id="features"
+			class="features-section py-5"
+		>
+			<div class="container">
+				<div
+					class="section-header text-center mb-5"
+					data-aos="fade-up"
+				>
+					<span class="section-tag">Why Choose Us</span>
+					<h2 class="section-title">The <span class="highlight">Acumalaka</span> Experience</h2>
+				</div>
+
+				<div class="row g-4">
+					<div
+						class="col-lg-4 col-md-6"
+						data-aos="fade-up"
+						data-aos-delay="100"
+					>
+						<div class="feature-card">
+							<div class="feature-icon">
+								<i class="fas fa-seedling"></i>
+							</div>
+							<h4>Premium Beans</h4>
+							<p>100% locally sourced dari petani kopi terpilih Indonesia</p>
+						</div>
+					</div>
+
+					<div
+						class="col-lg-4 col-md-6"
+						data-aos="fade-up"
+						data-aos-delay="200"
+					>
+						<div class="feature-card">
+							<div class="feature-icon">
+								<i class="fas fa-user-tie"></i>
+							</div>
+							<h4>Expert Baristas</h4>
+							<p>Tim barista bersertifikat dengan passion untuk kopi</p>
+						</div>
+					</div>
+
+					<div
+						class="col-lg-4 col-md-6"
+						data-aos="fade-up"
+						data-aos-delay="300"
+					>
+						<div class="feature-card">
+							<div class="feature-icon">
+								<i class="fas fa-wifi"></i>
+							</div>
+							<h4>Cozy Workspace</h4>
+							<p>Free WiFi & power outlets untuk remote workers</p>
+						</div>
+					</div>
+
+					<div
+						class="col-lg-4 col-md-6"
+						data-aos="fade-up"
+						data-aos-delay="400"
+					>
+						<div class="feature-card">
+							<div class="feature-icon">
+								<i class="fas fa-mobile-alt"></i>
+							</div>
+							<h4>Easy Ordering</h4>
+							<p>Order online dengan sistem tracking real-time</p>
+						</div>
+					</div>
+
+					<div
+						class="col-lg-4 col-md-6"
+						data-aos="fade-up"
+						data-aos-delay="500"
+					>
+						<div class="feature-card">
+							<div class="feature-icon">
+								<i class="fas fa-clock"></i>
+							</div>
+							<h4>Fast Service</h4>
+							<p>Pesanan Anda siap dalam waktu kurang dari 10 menit</p>
+						</div>
+					</div>
+
+					<div
+						class="col-lg-4 col-md-6"
+						data-aos="fade-up"
+						data-aos-delay="600"
+					>
+						<div class="feature-card">
+							<div class="feature-icon">
+								<i class="fas fa-heart"></i>
+							</div>
+							<h4>Made with Love</h4>
+							<p>Setiap cangkir dibuat khusus untuk Anda</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CTA Section -->
+		<section
+			id="cta"
+			class="cta-section py-5"
+		>
+			<div class="container">
+				<div
+					class="cta-card"
+					data-aos="zoom-in"
+				>
+					<div class="row align-items-center">
+						<div class="col-lg-8">
+							<h2 class="cta-title">Ready to Experience Acumalaka?</h2>
+							<p class="cta-subtitle">Order sekarang dan nikmati kopi terbaik hari ini</p>
+						</div>
+						<div class="col-lg-4 text-lg-end">
+							<a
+								href="pesan.html"
+								class="btn btn-light btn-lg"
+							>
+								<i class="fas fa-shopping-cart me-2"></i>Start Ordering
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="footer">
+			<div class="container">
+				<div class="row g-4">
+					<div class="col-lg-4 col-md-6">
+						<div class="footer-brand">
+							<img
+								src="assets/img/logo.svg"
+								alt="Cafe Acumalaka"
+								class="footer-logo mb-3"
+							/>
+							<h4>Cafe Acumalaka</h4>
+							<p class="text-muted">Modern Coffee Experience crafted by Naufal Dzakwan</p>
+						</div>
+					</div>
+
+					<div class="col-lg-2 col-md-6">
+						<h5 class="footer-title">Quick Links</h5>
+						<ul class="footer-links">
+							<li><a href="index.html">Home</a></li>
+							<li><a href="menu.html">Menu</a></li>
+							<li><a href="pesan.html">Order</a></li>
+							<li><a href="lacak-pesanan.html">Track</a></li>
+						</ul>
+					</div>
+
+					<div class="col-lg-3 col-md-6">
+						<h5 class="footer-title">Contact</h5>
+						<ul class="footer-contact">
+							<li><i class="fas fa-map-marker-alt"></i> Jl. Kopi No. 123, Jakarta</li>
+							<li><i class="fas fa-phone"></i> +62 812-3456-7890</li>
+							<li><i class="fas fa-envelope"></i> hello@acumalaka.com</li>
+						</ul>
+					</div>
+
+					<div class="col-lg-3 col-md-6">
+						<h5 class="footer-title">Opening Hours</h5>
+						<ul class="footer-hours">
+							<li>Monday - Friday: 07:00 - 22:00</li>
+							<li>Saturday - Sunday: 08:00 - 23:00</li>
+						</ul>
+						<div class="social-links mt-3">
+							<a href="#"><i class="fab fa-instagram"></i></a>
+							<a href="#"><i class="fab fa-facebook"></i></a>
+							<a href="#"><i class="fab fa-twitter"></i></a>
+							<a href="#"><i class="fab fa-tiktok"></i></a>
+						</div>
+					</div>
+				</div>
+
+				<hr class="footer-divider" />
+
+				<div class="footer-bottom">
+					<p class="mb-0">&copy; 2024 Cafe Acumalaka. Crafted with <i class="fas fa-heart text-danger"></i> by <strong>Naufal Dzakwan</strong></p>
+				</div>
+			</div>
+		</footer>
+
+		<!-- Bootstrap JS -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+		<!-- jQuery -->
+		<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+		<!-- Particles.js -->
+		<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+		<!-- AOS Animation -->
+		<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+		<!-- GSAP -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+		<!-- Custom JS -->
+		<script src="assets/js/main.js"></script>
+	</body>
+</html>
